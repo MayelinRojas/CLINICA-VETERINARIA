@@ -1,4 +1,4 @@
-import java.util.Date;
+
 
 public class Recordatorio {
     private String medioEnvio;
@@ -13,7 +13,7 @@ public class Recordatorio {
         return "";
     }
 
-    // Getters y Setters
+
     public String getMedioEnvio() { return medioEnvio; }
     public void setMedioEnvio(String medioEnvio) { this.medioEnvio = medioEnvio; }
     public Date getFechaEnvio() { return fechaEnvio; }
