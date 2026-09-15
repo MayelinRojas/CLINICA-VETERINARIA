@@ -13,7 +13,7 @@ public class AlertaVacunacion {
         return false;
     }
 
-    // Getters y Setters
+    
     public String getFechaVencimiento() { return fechaVencimiento; }
     public void setFechaVencimiento(String fechaVencimiento) { this.fechaVencimiento = fechaVencimiento; }
     public int getDiasRestantes() { return diasRestantes; }
