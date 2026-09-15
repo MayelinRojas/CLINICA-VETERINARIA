@@ -1,5 +1,3 @@
-public class EstadoAlerta{
-    private int proximaVencer;
-    private int vencida;
-    private int alDia;
+public enum EstadoAlerta {
+    PROXIMA_A_VENCER, VENCIDA, AL_DIA
 }
