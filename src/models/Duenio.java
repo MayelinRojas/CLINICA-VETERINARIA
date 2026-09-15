@@ -13,7 +13,7 @@ public class Duenio {
         this.mascotas = new ArrayList<>();
     }
 
-    public Dueno(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
+    public Duenio(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
         this.nombre = nombre;
         this.carnetIdentidad = carnetIdentidad;
         this.telefono = telefono;
