@@ -1,4 +1,4 @@
-im;
+
 
 public class AlertaVacunacion {
     private String fechaVencimiento;
