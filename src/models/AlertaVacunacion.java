@@ -26,10 +26,28 @@ public class AlertaVacunacion {
     }
 
     
-    public String getFechaVencimiento() { return fechaVencimiento; }
-    public void setFechaVencimiento(String fechaVencimiento) { this.fechaVencimiento = fechaVencimiento; }
-    public int getDiasRestantes() { return diasRestantes; }
-    public void setDiasRestantes(int diasRestantes) { this.diasRestantes = diasRestantes; }
-    public EstadoAlerta getEstado() { return estado; }
-    public void setEstado(EstadoAlerta estado) { this.estado = estado; }
+    public String getFechaVencimiento() { 
+        return fechaVencimiento; 
+    }
+        
+    public void setFechaVencimiento(String fechaVencimiento) { 
+        this.fechaVencimiento = fechaVencimiento;
+    }
+    
+    public int getDiasRestantes() { 
+        return diasRestantes;
+    }
+    
+    public void setDiasRestantes(int diasRestantes) { 
+        this.diasRestantes = diasRestantes; 
+    }
+    
+    public EstadoAlerta getEstado() {
+        return estado;
+    }
+    
+    public void setEstado(EstadoAlerta estado) {
+        this.estado = estado; 
+    }
+    
 }
