@@ -18,7 +18,7 @@ public class ComprobanteDeAtencion {
         System.out.println("=================================");
         System.out.println("📄 COMPROBANTE DE ATENCIÓN");
         System.out.println("Fecha: " + fechaAtencion.mostrarFecha());
-        System.out.println("Mascota: " + mascota.getNombre() + " (" + mascota.getEspecie() + ")");
+        System.out.println("Mascota: " + mascota.getNombre() + " (" + mascota.getRaza() + ")");
         System.out.println("Dueño: " + duenio.getNombre());
         System.out.println("Servicio: " + servicio.getNombre());
         System.out.println("Descripción: " + servicio.getDescripcion());
