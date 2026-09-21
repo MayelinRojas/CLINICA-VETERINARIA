@@ -1,4 +1,3 @@
-import java.util.scanner;
 
 public class Recordatorio {
     private String medioEnvio;
