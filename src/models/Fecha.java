@@ -22,3 +22,10 @@ public int getAño{
   return año;
 }
 
+public int diferenciarDias(Fecha otraFecha){
+  int diasFaltantes = 0;
+  int diasLimite = this.año*365 + this.mes*30 + this.dia;
+  int diaActual  = this.otraFecha.getAño()*365 + this.otraFecha.getMes()*30 + this.otraFecha.getDia();
+  diasFaltantes = diasLimmite - diaActual;
+  return diasFaltantes;
+}
