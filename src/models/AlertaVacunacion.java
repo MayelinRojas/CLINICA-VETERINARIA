@@ -11,9 +11,15 @@ public class AlertaVacunacion {
     }
 
     public boolean estaProximaAVencer() {
-        booolean estadoVencido = false:
-            if(estado.get()){
-               
+        boolean estadoVencido = false;
+        if(diasRestantes > 30){
+            estado = EstadoAlerta.AL_DIA;
+        }else{
+            if(diasRestantes > 0){
+                estado = EstadoAlerta.PROXIMA_A_VENCER;
+                estadoVencido = true;
+            }else{
+                estado = EstadoAlerta.VENCIDA;
             }
             
         return estadoVencido;
