@@ -18,14 +18,14 @@ public int getMes(){
   return mes;
 }
 
-public int getAño{
+public int getAño(){
   return año;
 }
 
-public int diferenciarDias(Fecha otraFecha){
+public int calcularDiasHasta(Fecha otraFecha){
   int diasFaltantes = 0;
   int diasLimite = this.año*365 + this.mes*30 + this.dia;
-  int diaActual  = this.otraFecha.getAño()*365 + this.otraFecha.getMes()*30 + this.otraFecha.getDia();
-  diasFaltantes = diasLimmite - diaActual;
+  int diaActual  = otraFecha.getAño()*365 + otraFecha.getMes()*30 + otraFecha.getDia();
+  diasFaltantes = diasLimite - diaActual;
   return diasFaltantes;
 }
