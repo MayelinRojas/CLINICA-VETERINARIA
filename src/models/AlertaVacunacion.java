@@ -10,7 +10,12 @@ public class AlertaVacunacion {
     }
 
     public boolean estaProximaAVencer() {
-        return false;
+        booolean estadoVencido = false:
+            if(estado.get()){
+               
+            }
+            
+        return estadoVencido;
     }
 
     
