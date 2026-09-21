@@ -5,8 +5,9 @@ public class AlertaVacunacion {
     private int diasRestantes;
     private EstadoAlerta estado;
 
-    public int calcularDiasRestantes(Fecha ) {
-        return 0;
+    public int calcularDiasRestantes(Fecha hoy) {
+        diasRestantes = fechaVencimiento.diferenciaDias(hoy);
+        return diasRestantes;
     }
 
     public boolean estaProximaAVencer() {
