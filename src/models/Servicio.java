@@ -7,7 +7,7 @@ public class Servicio {
     public Servicio(String nombre, String descripcion, double costoBase) {
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.costoBase = costoBase;
+        this.costoBase = costoBase; 
     }
 
     public void registrar() {
