@@ -10,7 +10,7 @@ public class Recordatorio {
         System.out.println("=================================");
         System.out.println("📩 Enviando recordatorio al cliente: " + cliente);
         System.out.println("Medio: " + medioEnvio);
-        System.out.println("Fecha: " + fechaEnvio);
+        System.out.println("Fecha: " + fechaEnvio.mostrarFecha());
         System.out.println("Mensaje: " + mensaje);
         System.out.println("=================================");
         estado = "Enviado"; 
@@ -36,7 +36,7 @@ public class Recordatorio {
         return fechaEnvio; 
     }
     
-    public void setFechaEnvio(String fechaEnvio) { 
+    public void setFechaEnvio(Fecha fechaEnvio) { 
         this.fechaEnvio = fechaEnvio;
     }
     
