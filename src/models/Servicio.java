@@ -4,6 +4,12 @@ public class Servicio {
     private String descripcion;
     private double costoBase;
 
+    public Servicio(String nombre, String descripcion, double costoBase) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.costoBase = costoBase;
+    }
+
     public void registrar() {
 
         System.out.println("Servicio '" + nombre + "' registrado exitosamente.");
