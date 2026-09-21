@@ -18,15 +18,7 @@ public class Servicio {
         
     }
 
-    public void actualizar() {
-
-        this.nombre = nuevoNombre;
-        this.descripcion = nuevaDescripcion;
-        this.costoBase = nuevoCostoBase;
-        System.out.println("Servicio actualizado: " + nombre + " - " + descripcion + " - Costo: " + costoBase);
-        
-    }
-
+    
     
     public String getNombre() {
         return nombre;
