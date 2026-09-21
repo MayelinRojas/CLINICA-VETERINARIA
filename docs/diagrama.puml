@@ -1,0 +1,14 @@
+@startuml
+
+!pragma layout smetana
+
+class Duenio
+class Mascota
+class HistorialClinico
+class Consulta
+
+Duenio --> Mascota
+Mascota --> HistorialClinico
+HistorialClinico --> Consulta
+
+@enduml
