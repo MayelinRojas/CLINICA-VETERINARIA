@@ -6,7 +6,7 @@ public class AlertaVacunacion {
     private EstadoAlerta estado;
 
     public int calcularDiasRestantes(Fecha hoy) {
-        diasRestantes = fechaVencimiento.diferenciaDias(hoy);
+        diasRestantes = fechaVencimiento.calcularDiasHasta(hoy);
         return diasRestantes;
     }
 
