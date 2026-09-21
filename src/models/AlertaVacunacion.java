@@ -1,11 +1,11 @@
 
 
 public class AlertaVacunacion {
-    private String fechaVencimiento;
+    private Fecha fechaVencimiento;
     private int diasRestantes;
     private EstadoAlerta estado;
 
-    public int calcularDiasRestantes() {
+    public int calcularDiasRestantes(Fecha ) {
         return 0;
     }
 
