@@ -6,8 +6,7 @@ public class Recordatorio {
     private String estado;
 
     public void enviar(String cliente ) {
-        System.out.println("=================================");
-        System.out.println("📩 Enviando recordatorio al cliente: " + cliente);
+        System.out.println("Enviando recordatorio al cliente: " + cliente);
         System.out.println("Medio: " + medioEnvio);
         System.out.println("Fecha: " + fechaEnvio.mostrarFecha());
         System.out.println("Mensaje: " + mensaje);
