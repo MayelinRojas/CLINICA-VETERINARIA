@@ -1,3 +1,4 @@
+package models;
 
 public class ComprobanteDeAtencion {
     private Fecha fechaAtencion;
