@@ -23,7 +23,6 @@ public class Vacuna {
         System.out.println("Registro de vacuna actualizado.");
     }
 
-    // Métodos Getters
     public String getVacuna() { 
         return vacuna; 
     }
