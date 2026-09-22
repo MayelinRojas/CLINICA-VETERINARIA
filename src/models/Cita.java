@@ -1,12 +1,12 @@
 package models;
 
 public class Cita{
-    private String fecha;
+    private Fecha fecha;
     private String hora;
     private String motivo;
     private EstadoCita estado;
     
-    public Cita(String fecha, String hora, String motivo){
+    public Cita(Fecha fecha, String hora, String motivo){
         this.fecha = fecha;
         this.hora = hora;
         this.motivo = motivo;
@@ -24,10 +24,10 @@ public class Cita{
         this.estado = nuevoEstado;
         System.out.println("El estado de la cita ha sido cambiado a: "+nuevoEstado);
     }
-    public String getFecha(){
+    public Fecha getFecha(){
         return fecha;
     }
-    public void setFecha(String fecha){
+    public void setFecha(Fecha fecha){
         this.fecha = fecha;
     }
     public String getHora(){
