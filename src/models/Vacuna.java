@@ -40,7 +40,6 @@ public class Vacuna {
         return observaciones; 
     }
 
-    // Métodos Setters
     public void setVacuna(String vacuna) { 
         this.vacuna = vacuna; 
     }
