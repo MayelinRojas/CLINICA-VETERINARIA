@@ -21,16 +21,16 @@ public class AlertaVacunacion {
             }else{
                 estado = EstadoAlerta.VENCIDA;
             }
-            
+        }   
         return estadoVencido;
     }
 
     
-    public String getFechaVencimiento() { 
+    public Fecha getFechaVencimiento() { 
         return fechaVencimiento; 
     }
         
-    public void setFechaVencimiento(String fechaVencimiento) { 
+    public void setFechaVencimiento(Fecha fechaVencimiento) { 
         this.fechaVencimiento = fechaVencimiento;
     }
     
