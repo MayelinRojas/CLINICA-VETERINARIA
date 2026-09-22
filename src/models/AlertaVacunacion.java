@@ -1,4 +1,4 @@
-
+package models;
 
 public class AlertaVacunacion {
     private Fecha fechaVencimiento;
