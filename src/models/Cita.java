@@ -1,3 +1,5 @@
+package models;
+
 public class Cita{
     private String fecha;
     private String hora;
