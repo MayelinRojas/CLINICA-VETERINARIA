@@ -1,10 +1,10 @@
-public class Vacunacion {
+public class Vacuna {
     private String vacuna;
     private Fecha fechaAplicacion;
     private Fecha fechaVencimiento;
     private String observaciones;
 
-    public Vacunacion(String vacuna, Fecha fechaAplicacion, Fecha fechaVencimiento, String observaciones) {
+    public Vacuna(String vacuna, Fecha fechaAplicacion, Fecha fechaVencimiento, String observaciones) {
         this.vacuna = vacuna;
         this.fechaAplicacion = fechaAplicacion;
         this.fechaVencimiento = fechaVencimiento;
