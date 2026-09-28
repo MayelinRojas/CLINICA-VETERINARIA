@@ -1,52 +1,60 @@
-package models;
-import java.util.Date;
-
-public class Consulta
-{
-    private Date fecha;
-    private String diagnostico;
-    private String tratamiento;
-    private String vacunasAplicadas;
-    private String observaciones;
+public class Consulta {
+    private Fecha fecha;
     private Veterinario veterinario;
+    private Mascota mascota;
+    private Diagnostico diagnostico;
+    private Tratamiento tratamiento;
     private boolean registrado;
-    public Consulta(Date fecha, String diagnostico, String tratamiento, String vacunasAplicadas, String observaciones, Veterinario veterinario)
-    {
+    public Consulta(Fecha fecha,Veterinario veterinario,Mascota mascota) {
         this.fecha = fecha;
-        this.diagnostico = diagnostico;
-        this.tratamiento = tratamiento;
-        this.vacunasAplicadas = vacunasAplicadas;
-        this.observaciones = observaciones;
         this.veterinario = veterinario;
-    }
-
-    public void registrar()
-    {
-        registrado = true;
-    }
-
-
-    public void actualizar(Date fecha, String diagnostico, String tratamiento, String vacunasAplicadas, String observaciones, Veterinario veterinario)
-    {
-        this.fecha = fecha;
-        this.diagnostico = diagnostico;
-        this.tratamiento = tratamiento;
-        this.vacunasAplicadas = vacunasAplicadas;
-        this.observaciones = observaciones;
-        this.veterinario = veterinario;
-    }
-
- 
-    public void eliminar()
-    {
+        this.mascota = mascota;
         registrado = false;
     }
-
-    public boolean isRegistrado() { return registrado; }
-    public Date getFecha() { return fecha; }
-    public String getDiagnostico() { return diagnostico; }
-    public String getTratamiento() { return tratamiento; }
-    public String getVacunasAplicadas() { return vacunasAplicadas; }
-    public String getObservaciones() { return observaciones; }
-    public Veterinario getVeterinario() { return veterinario; }
+    public void registrar() {
+        registrado = true;
+    }
+    public void agregarDiagnostico(Diagnostico diagnostico) {
+        if(diagnostico != null) {
+            this.diagnostico = diagnostico;
+            System.out.println("Diagnóstico registrado correctamente.");
+        }
+    }
+    public void agregarTratamiento(Tratamiento tratamiento) {
+        if(tratamiento != null) {
+            this.tratamiento = tratamiento;
+            System.out.println("Tratamiento registrado correctamente.");
+        }
+    }
+    public void eliminar() {
+        registrado = false;
+    }
+    public boolean isRegistrado() {
+        return registrado;
+    }
+    public Fecha getFecha() {
+        return fecha;
+    }
+    public Veterinario getVeterinario() {
+        return veterinario;
+    }
+    public Mascota getMascota() {
+        return mascota;
+    }
+    public Diagnostico getDiagnostico() {
+        return diagnostico;
+    }
+    public Tratamiento getTratamiento() {
+        return tratamiento;
+    }
+    public void setMascota(Mascota mascota) {
+        if(mascota != null) {
+            this.mascota = mascota;
+        }
+    }
+    public void setVeterinario(Veterinario veterinario) {
+        if(veterinario != null) {
+            this.veterinario = veterinario;
+        }
+    }
 }
