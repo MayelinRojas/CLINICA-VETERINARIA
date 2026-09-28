@@ -1,21 +1,16 @@
-package models;
-import java.util.List;
 import java.util.ArrayList;
-
-public class Duenio {
+import java.util.List;
+public class Dueño {
     private String nombre;
     private String carnetIdentidad;
     private String telefono;
     private String direccion;
     private String correo;
-
     private List<Mascota> mascotas;
-
-    public Duenio() {
+    public Dueño() {
         this.mascotas = new ArrayList<>();
     }
-
-    public Duenio(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
+    public Dueño(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
         this.nombre = nombre;
         this.carnetIdentidad = carnetIdentidad;
         this.telefono = telefono;
@@ -24,34 +19,31 @@ public class Duenio {
         this.mascotas = new ArrayList<>();
     }
     public void registrar() {
-        if (nombre == null || nombre.equals("")) {
-            System.out.println("No se pudo registrar: falta el nombre.");
-        } else if (carnetIdentidad == null || carnetIdentidad.equals("")) {
-            System.out.println("No se pudo registrar: falta el carnet.");
+        if (nombre == null || nombre.equals(" ")) {
+            System.out.println("Completar el nombre");
+        } else if (carnetIdentidad == null || carnetIdentidad.equals(" ")) {
+            System.out.println("Completar el carnet.");
         } else {
             System.out.println("Dueño registrado correctamente.");
         }
     }
     public void actualizar(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
         if (nombre == null || nombre.equals("")) {
-            System.out.println("No se pudo actualizar: falta el nombre.");
+            System.out.println("No se pudo actualizar: falta el nombre");
         } else if (carnetIdentidad == null || carnetIdentidad.equals("")) {
-            System.out.println("No se pudo actualizar: falta el carnet.");
+            System.out.println("No se pudo actualizar: falta el carnet");
         } else {
             this.nombre = nombre;
             this.carnetIdentidad = carnetIdentidad;
             this.telefono = telefono;
             this.direccion = direccion;
             this.correo = correo;
-            System.out.println("Dueño actualizado correctamente.");
+            System.out.println("Dueño actualizado correctamente");
         }
     }
-
     public void eliminar() {
         if (mascotas.size() > 0) {
-            System.out.println(
-                    "No se puede eliminar al dueño porque tiene mascotas registradas."
-            );
+            System.out.println("No se puede eliminar al dueño porque tiene mascotas registradas.");
         } else {
             System.out.println("Dueño eliminado correctamente.");
         }
@@ -98,7 +90,6 @@ public class Duenio {
         }
         return null;
     }
-
     public List<Mascota> getMascotas() {
         return mascotas;
     }
@@ -124,29 +115,23 @@ public class Duenio {
             System.out.println("El carnet no puede estar vacío.");
         } 
     }
-
     public String getTelefono(){ 
         return telefono; 
     }
-
     public void setTelefono(String telefono){ 
         this.telefono = telefono;
         System.out.println("Teléfono actualizado.");
-    }
-    
+    }   
     public String getDireccion(){ 
         return direccion; 
     }
-
     public void setDireccion(String direccion){ 
         this.direccion = direccion;
         System.out.println("Dirección actualizada."); 
     }
-
     public String getCorreo(){ 
         return correo; 
     }
-
     public void setCorreo(String correo){ 
         this.correo = correo;
         System.out.println("Correo actualizado."); 
