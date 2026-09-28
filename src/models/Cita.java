@@ -1,11 +1,8 @@
-
-
 public class Cita{
     private Fecha fecha;
     private String hora;
     private String motivo;
-    private EstadoCita estado;
-    
+    private EstadoCita estado;   
     public Cita(Fecha fecha, String hora, String motivo){
         this.fecha = fecha;
         this.hora = hora;
@@ -14,7 +11,7 @@ public class Cita{
     }
     public void programar(){
         this.estado = EstadoCita.PROGRAMADA;
-        System.out.println("Cita programada exitosamente para el "+fecha+ "a las "+hora);
+        System.out.println("Cita programada exitosamente para el "+fecha.mostrarFecha()+ "a las "+hora);
     }
     public void cancelar(){
         this.estado = EstadoCita.CANCELADA;
