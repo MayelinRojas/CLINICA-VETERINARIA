@@ -1,3 +1,3 @@
-public enum EstadoCita {
-    PROGRAMADA, ATENDIDA, CANCELADA, REAGENDADA
+public enum EstadoCita { 
+    PROGRAMADA, ATENDIDA, CANCELADA, REAGENDADA 
 }
