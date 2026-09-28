@@ -1,57 +1,43 @@
 public class Vacuna {
-    private String vacuna;
+    private String nombreVacuna;
     private Fecha fechaAplicacion;
-    private Fecha fechaVencimiento;
-    private String observaciones;
-
-    public Vacuna(String vacuna, Fecha fechaAplicacion, Fecha fechaVencimiento, String observaciones) {
-        this.vacuna = vacuna;
+    private Fecha fechaProxAplicacion;
+    private EstadoAlerta estado;
+    public Vacuna(String nombreVacuna, Fecha fechaAplicacion, Fecha fechaProxAplicacion) {
+        this.nombreVacuna = nombreVacuna;
         this.fechaAplicacion = fechaAplicacion;
-        this.fechaVencimiento = fechaVencimiento;
-        this.observaciones = observaciones;
+        this.fechaProxAplicacion = fechaProxAplicacion;
+        this.estado = EstadoAlerta.AL_DIA;
     }
-
-    public void registrar() {
-        System.out.println("Vacuna " + vacuna + " registrada exitosamente.");
+    public void verificarEstado() {
+        if(fechaProxAplicacion.igualOtraFecha(fechaAplicacion)){
+            estado = EstadoAlerta.PENDIENTE;
+        }else{
+            estado = EstadoAlerta.AL_DIA;
+        }
     }
-
-    public void actualizar(String nuevaVacuna, Fecha nuevaFechaAplicacion, Fecha nuevaFechaVencimiento, String nuevasObservaciones) {
-        this.vacuna = nuevaVacuna;
-        this.fechaAplicacion = nuevaFechaAplicacion;
-        this.fechaVencimiento = nuevaFechaVencimiento;
-        this.observaciones = nuevasObservaciones;
-        System.out.println("Registro de vacuna actualizado.");
+    public String getNombreVacuna() {
+        return nombreVacuna;
     }
-
-    public String getVacuna() { 
-        return vacuna; 
+    public void setNombreVacuna(String nombreVacuna) {
+        this.nombreVacuna = nombreVacuna;
     }
-
-    public Fecha getFechaAplicacion() { 
-        return fechaAplicacion; 
+    public Fecha getFechaAplicacion() {
+        return fechaAplicacion;
     }
-
-    public Fecha getFechaVencimiento() { 
-        return fechaVencimiento; 
+    public void setFechaAplicacion(Fecha fechaAplicacion) {
+        this.fechaAplicacion = fechaAplicacion;
     }
-
-    public String getObservaciones() { 
-        return observaciones; 
+    public Fecha getProxAplicacion() {
+        return fechaProxAplicacion;
     }
-
-    public void setVacuna(String vacuna) { 
-        this.vacuna = vacuna; 
+    public void setProxAplicacion(Fecha fechaProxAplicacion) {
+        this.fechaProxAplicacion = fechaProxAplicacion;
     }
-
-    public void setFechaAplicacion(Fecha fechaAplicacion) { 
-        this.fechaAplicacion = fechaAplicacion; 
+    public EstadoAlerta getEstado() {
+        return estado;
     }
-
-    public void setFechaVencimiento(Fecha fechaVencimiento) { 
-        this.fechaVencimiento = fechaVencimiento; 
-    }
-
-    public void setObservaciones(String observaciones) { 
-        this.observaciones = observaciones; 
+    public void setEstado(EstadoAlerta estado) {
+        this.estado = estado;
     }
 }
