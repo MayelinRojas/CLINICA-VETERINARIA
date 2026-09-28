@@ -1,16 +1,31 @@
 import java.util.List;
 import java.util.ArrayList;
 public class HistorialClinico {
-    private String fechaApertura;
+    private Fecha fechaApertura;
     private String observacionesGenerales;
+    
     private List<Consulta> consultas;
+    private List<Vacuna> vacunas;
     private Mascota mascota;
-
-    public HistorialClinico(String fechaApertura, String observacionesGenerales, Mascota mascota){
+    public HistorialClinico(Fecha fechaApertura, String observacionesGenerales, Mascota mascota){
         this.fechaApertura = fechaApertura;
         this.observacionesGenerales = observacionesGenerales;
         this.mascota = mascota;
-        this.consultas = new ArrayList<>();
+        
+        consultas = new ArrayList<>();
+        vacunas = new ArrayList<>();
+    }
+    public void agregarVacuna(Vacuna vacuna){
+        if(vacuna == null){
+            System.out.println("No se pudo agregar la vacuna.");
+        }else{
+            vacunas.add(vacuna);
+            observacionesGenerales = "Aplicación de vacuna: " + vacuna.getNombreVacuna();
+            System.out.println("Vacuna registrada correctamente.");
+        }
+    }
+    public List<Vacuna> obtenerVacunas(){
+        return vacunas;
     }
     public void agregarConsulta(Consulta consulta) {
         if (consulta == null) {
@@ -30,7 +45,6 @@ public class HistorialClinico {
             }
         }
     }
-
     public void eliminarConsulta(Consulta consulta) {
         boolean encontrada = false;
         for (int i = 0; i < consultas.size(); i++) {
@@ -46,31 +60,19 @@ public class HistorialClinico {
             System.out.println("No se encontró la consulta.");
         }
     }
-
-    public void actualizarObservaciones(String observaciones) {
-        if (observaciones != null) {
-            this.observacionesGenerales = observaciones;
-            System.out.println("Observaciones actualizadas correctamente.");
-        } else {
-            System.out.println("No se pudieron actualizar las observaciones.");
-        }
-    }
-
     public int cantidadConsultas() {
         return consultas.size();
     }
-
     public List<Consulta> obtenerConsultas() {
-        return this.consultas;
+        return consultas;
     }
-    public String getFechaApertura(){ 
+    public Fecha getFechaApertura(){ 
         return fechaApertura; 
     }
-    public void setFechaApertura(String fechaApertura){ 
+    public void setFechaApertura(Fecha fechaApertura){ 
         this.fechaApertura = fechaApertura;
         System.out.println("Fecha de apertura actualizada.");
-    }
-    
+    }    
     public String getObservacionesGenerales(){ 
         return observacionesGenerales; 
     }
@@ -78,11 +80,9 @@ public class HistorialClinico {
         this.observacionesGenerales = observacionesGenerales; 
         System.out.println("Observaciones actualizadas.");
     }
-
     public Mascota getMascota() {
         return mascota;
     }
-
     public void setMascota(Mascota mascota) {
         if (mascota != null) {
             this.mascota = mascota;
