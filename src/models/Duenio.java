@@ -2,48 +2,95 @@ import java.util.ArrayList;
 import java.util.List;
 public class Dueño {
     private String nombre;
-    private String carnetIdentidad;
-    private String telefono;
+    private String CI;
+    private int telefono;
     private String direccion;
     private String correo;
     private List<Mascota> mascotas;
     public Dueño() {
         this.mascotas = new ArrayList<>();
     }
-    public Dueño(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
+    public Dueño(String nombre, String carnetIdentidad, int telefono, String direccion, String correo) {
         this.nombre = nombre;
-        this.carnetIdentidad = carnetIdentidad;
+        this.CI = CI;
         this.telefono = telefono;
         this.direccion = direccion;
         this.correo = correo;
         this.mascotas = new ArrayList<>();
     }
     public void registrar() {
-        if (nombre == null || nombre.equals(" ")) {
-            System.out.println("Completar el nombre");
-        } else if (carnetIdentidad == null || carnetIdentidad.equals(" ")) {
-            System.out.println("Completar el carnet.");
+        if (validarDatos()) {
+            System.out.println("Dueño registrado correctamente");
         } else {
-            System.out.println("Dueño registrado correctamente.");
+            System.out.println("Debe completar correctamente todos los datos");
         }
     }
-    public void actualizar(String nombre, String carnetIdentidad, String telefono, String direccion, String correo) {
-        if (nombre == null || nombre.equals("")) {
-            System.out.println("No se pudo actualizar: falta el nombre");
-        } else if (carnetIdentidad == null || carnetIdentidad.equals("")) {
-            System.out.println("No se pudo actualizar: falta el carnet");
-        } else {
+    private boolean validarDatos() {
+        return validarDatos(nombre, CI, telefono, direccion, correo);
+    }
+    private boolean validarDatos(String nombre, String carnetIdentidad,int telefono, String direccion, String correo) {
+        if (!validarNombre(nombre)) {
+            return false;
+        }
+        if (!validarCarnet(carnetIdentidad)) {
+            return false;
+        }
+        if (!validarTelefono(telefono)) {
+            return false;
+        }
+        if (!validarDireccion(direccion)) {
+            return false;
+        }
+        if (!validarCorreo(correo)) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarNombre(String nombre) {
+        if (nombre == null || nombre.equals("") || nombre.length() > 50) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarCarnet(String CI) {
+        if (CI == null ||CI.equals("") ||CI.length() > 20) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarTelefono(int telefono) {
+        if (telefono <= 0) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarDireccion(String direccion) {
+        if (direccion == null ||direccion.equals("") ||direccion.length() > 100) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarCorreo(String correo) {
+        if (correo == null ||correo.equals("") ||correo.length() > 100) {
+            return false;
+        }
+        return true;
+    }
+    public void actualizar(String nombre, String CI,int telefono, String direccion, String correo) {
+        if (validarDatos(nombre, CI, telefono, direccion, correo)) {
             this.nombre = nombre;
-            this.carnetIdentidad = carnetIdentidad;
+            this.CI = CI;
             this.telefono = telefono;
             this.direccion = direccion;
             this.correo = correo;
             System.out.println("Dueño actualizado correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
         }
     }
     public void eliminar() {
         if (mascotas.size() > 0) {
-            System.out.println("No se puede eliminar al dueño porque tiene mascotas registradas.");
+            System.out.println("El dueño tiene mascotas registradas.");
         } else {
             System.out.println("Dueño eliminado correctamente.");
         }
@@ -96,44 +143,41 @@ public class Dueño {
     public String getNombre(){ 
         return nombre; 
     }
-    public void setNombre(String nombre){ 
-        if (nombre != null && !nombre.equals("")) {
+    public void setNombre(String nombre) {
+        if (validarNombre(nombre)) {
             this.nombre = nombre;
-            System.out.println("Nombre del dueño actualizado.");
-        } else {
-            System.out.println("El nombre no puede estar vacío.");
-        } 
+        }
     }
-    public String getCarnetIdentidad(){ 
-        return carnetIdentidad; 
+    public String getCarnetIdentidad() {
+        return CI;
     }
-    public void setCarnetIdentidad(String carnetIdentidad){ 
-        if (carnetIdentidad != null && !carnetIdentidad.equals("")) {
-            this.carnetIdentidad = carnetIdentidad;
-            System.out.println("Carnet actualizado.");
-        } else {
-            System.out.println("El carnet no puede estar vacío.");
-        } 
+    public void setCarnetIdentidad(String CI) {
+        if (validarCarnet(CI)) {
+            this.CI = CI;
+        }
     }
-    public String getTelefono(){ 
-        return telefono; 
+    public int getTelefono() {
+        return telefono;
     }
-    public void setTelefono(String telefono){ 
-        this.telefono = telefono;
-        System.out.println("Teléfono actualizado.");
-    }   
-    public String getDireccion(){ 
-        return direccion; 
+    public void setTelefono(int telefono) {
+        if (validarTelefono(telefono)) {
+            this.telefono = telefono;
+        }
     }
-    public void setDireccion(String direccion){ 
-        this.direccion = direccion;
-        System.out.println("Dirección actualizada."); 
+    public String getDireccion() {
+        return direccion;
     }
-    public String getCorreo(){ 
-        return correo; 
+    public void setDireccion(String direccion) {
+        if (validarDireccion(direccion)) {
+            this.direccion = direccion;
+        }
     }
-    public void setCorreo(String correo){ 
-        this.correo = correo;
-        System.out.println("Correo actualizado."); 
+    public String getCorreo() {
+        return correo;
+    }
+    public void setCorreo(String correo) {
+        if (validarCorreo(correo)) {
+            this.correo = correo;
+        }
     }
 }
