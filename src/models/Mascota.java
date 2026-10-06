@@ -5,7 +5,6 @@ public class Mascota {
     private int edad;
     private double peso;
     private String sexo;
-    
     private Dueño dueño; 
     private HistorialClinico historialClinico;
     private Consulta[] consultas;
@@ -20,41 +19,80 @@ public class Mascota {
         this.consultas = new Consulta[20];
         this.cantidadConsultas = 0;
     }
-    public void registrar(){
-        if (nombre == null || nombre.equals("")) {
-            System.out.println("Completar el nombre");
-        } else if (raza == null || raza.equals("")) {
-            System.out.println("Completar la raza");
-        } else if (edad < 0) {
-            System.out.println("No se pudo registrar: edad incorrecta");
-        } else if (peso <= 0) {
-            System.out.println("No se pudo registrar: peso incorrecto");
-        } else if (sexo == null || sexo.equals("")) {
-            System.out.println("Completar el sexo");
-        } else if (dueño == null) {
-            System.out.println("No se pudo registrar: la mascota necesita un dueño");
-        } else {
+    public void registrar() {
+        if (validarDatos() && validarDueño()) {
             System.out.println("Mascota registrada correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
         }
     }
-    public void actualizar(String nombre,String raza,int edad,double peso,String sexo){
-        if (nombre == null || nombre.equals("")) {
-            System.out.println("No se pudo actualizar el nombre");
-        } else if (raza == null || raza.equals("")) {
-            System.out.println("No se pudo actualizar la raza");
-        } else if (edad < 0) {
-            System.out.println("La edad ingresada no es correcta");
-        } else if (peso <= 0) {
-            System.out.println("El peso ingresado no es correcto");
-        } else if (sexo == null || sexo.equals("")) {
-            System.out.println("El sexo no puede estar vacío");
-        } else {
+    private boolean validarDatos() {
+        return validarDatos(nombre, raza, edad, peso, sexo);
+    }
+    private boolean validarDatos(String nombre, String raza, int edad,double peso, String sexo) {
+        if (!validarNombre(nombre)) {
+            return false;
+        }
+        if (!validarRaza(raza)) {
+            return false;
+        }
+        if (!validarEdad(edad)) {
+            return false;
+        }
+        if (!validarPeso(peso)) {
+            return false;
+        }
+        if (!validarSexo(sexo)) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarNombre(String nombre) {
+        if (nombre == null || nombre.equals("") || nombre.length() > 50) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarRaza(String raza) {
+        if (raza == null || raza.equals("") || raza.length() > 50) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarEdad(int edad) {
+        if (edad < 0) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarPeso(double peso) {
+        if (peso <= 0) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarSexo(String sexo) {
+        if (sexo == null || sexo.equals("")) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarDueño() {
+        if (dueño == null) {
+            return false;
+        }
+        return true;
+    }
+    public void actualizar(String nombre, String raza, int edad, double peso, String sexo) {
+        if (validarDatos(nombre, raza, edad, peso, sexo)) {
             this.nombre = nombre;
             this.raza = raza;
             this.edad = edad;
             this.peso = peso;
             this.sexo = sexo;
             System.out.println("Mascota actualizada correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
         }
     }
     public void registrarConsulta(Consulta consulta) {
@@ -81,68 +119,66 @@ public class Mascota {
     public String getNombre() { 
         return nombre; 
     }
-    public void setNombre(String nombre){ 
-        if (nombre != null && !nombre.equals("")) {
+    public void setNombre(String nombre) {
+        if (validarNombre(nombre)) {
             this.nombre = nombre;
-            System.out.println("Nombre de la mascota actualizado");
-        } else {
-            System.out.println("El nombre no puede estar vacío");
-        } 
+        }
     }
-    public String getRaza(){ 
-        return raza; 
+    public String getRaza() {
+        return raza;
     }
-    public void setRaza(String raza){ 
-        if (raza != null && !raza.equals("")) {
+    public void setRaza(String raza) {
+        if (validarRaza(raza)) {
             this.raza = raza;
-            System.out.println("Raza actualizada.");
-        } else {
-            System.out.println("La raza no puede estar vacía");
-        } 
+        }
     }
-    public int getEdad(){ 
-        return edad; 
+    public int getEdad() {
+        return edad;
     }
-    public void setEdad(int edad){ 
-        if (edad >= 0) {
+    public void setEdad(int edad) {
+        if (validarEdad(edad)) {
             this.edad = edad;
-            System.out.println("Edad actualizada.");
-        } else {
-            System.out.println("La edad no puede ser negativa");
-        } 
+        }
     }
-    public double getPeso(){ 
-        return peso; 
+    public double getPeso() {
+        return peso;
     }
-    public void setPeso(double peso){ 
-        if (peso > 0) {
+    public void setPeso(double peso) {
+        if (validarPeso(peso)) {
             this.peso = peso;
-            System.out.println("Peso actualizado.");
-        } else {
-            System.out.println("El peso debe ser mayor a cero");
         }
     }
-    public String getSexo(){ 
-        return sexo; 
+    public String getSexo() {
+        return sexo;
     }
-    public void setSexo(String sexo){ 
-        if (sexo != null && !sexo.equals("")) {
+    public void setSexo(String sexo) {
+        if (validarSexo(sexo)) {
             this.sexo = sexo;
-            System.out.println("Sexo actualizado.");
-        } else {
-            System.out.println("El sexo no puede estar vacío");
         }
     }
-    public Dueño getDuenio() {
+    public Dueño getDueño() {
         return dueño;
+    }
+    public void setDueño(Dueño dueño) {
+        if (dueño != null) {
+            this.dueño = dueño;
+        }
     }
     public HistorialClinico getHistorialClinico() {
         return historialClinico;
     }
-    public void agregarVacuna(Vacuna vacuna){
-        vacunas.add(vacuna);
+    public void setHistorialClinico(HistorialClinico historialClinico) {
+        if (historialClinico != null) {
+            this.historialClinico = historialClinico;
+        }
     }
-    public List<Vacuna> getVacunas(){
+    public void agregarVacuna(Vacuna vacuna) {
+        if (vacuna != null) {
+            vacunas.add(vacuna);
+            System.out.println("Vacuna agregada correctamente");
+        }
+    }
+    public List<Vacuna> getVacunas() {
         return vacunas;
     }
 }
