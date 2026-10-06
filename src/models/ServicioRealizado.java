@@ -5,29 +5,80 @@ public class ServicioRealizado {
     public ServicioRealizado(String nombre, String descripcion, double costoBase) {
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.costoBase = costoBase; 
+        this.costoBase = costoBase;
     }
     public void registrar() {
-        System.out.println("Servicio '" + nombre + "' registrado exitosamente.");
-        System.out.println("Descripción: " + descripcion);
-        System.out.println("Costo base: " + costoBase);
+        if (validarDatos()) {
+            System.out.println("Servicio registrado correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
+        }
+    }
+    private boolean validarDatos() {
+        return validarDatos(nombre, descripcion, costoBase);
+    }
+    private boolean validarDatos(String nombre, String descripcion, double costoBase) {
+        if (!validarNombre(nombre)) {
+            return false;
+        }
+        if (!validarDescripcion(descripcion)) {
+            return false;
+        }
+        if (!validarCosto(costoBase)) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarNombre(String nombre) {
+        if (nombre == null || nombre.equals("") || nombre.length() > 50) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarDescripcion(String descripcion) {
+        if (descripcion == null || descripcion.equals("") || descripcion.length() > 200) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarCosto(double costoBase) {
+        if (costoBase < 0) {
+            return false;
+        }
+        return true;
+    }
+    public void actualizar(String nombre, String descripcion, double costoBase) {
+        if (validarDatos(nombre, descripcion, costoBase)) {
+            this.nombre = nombre;
+            this.descripcion = descripcion;
+            this.costoBase = costoBase;
+            System.out.println("Servicio actualizado correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
+        }
     }
     public String getNombre() {
         return nombre;
     }
-    public void setNombre(String nombre) { 
-        this.nombre = nombre;
+    public void setNombre(String nombre) {
+        if (validarNombre(nombre)) {
+            this.nombre = nombre;
+        }
     }
     public String getDescripcion() {
         return descripcion;
     }
-    public void setDescripcion(String descripcion) { 
-        this.descripcion = descripcion;
+    public void setDescripcion(String descripcion) {
+        if (validarDescripcion(descripcion)) {
+            this.descripcion = descripcion;
+        }
     }
-    public double getCostoBase() { 
-        return costoBase; 
+    public double getCostoBase() {
+        return costoBase;
     }
-    public void setCostoBase(double costoBase) { 
-        this.costoBase = costoBase; 
+    public void setCostoBase(double costoBase) {
+        if (validarCosto(costoBase)) {
+            this.costoBase = costoBase;
+        }
     }
 }
