@@ -10,18 +10,58 @@ public class HistorialClinico {
     public HistorialClinico(Fecha fechaApertura, String observacionesGenerales, Mascota mascota){
         this.fechaApertura = fechaApertura;
         this.observacionesGenerales = observacionesGenerales;
-        this.mascota = mascota;
-        
+        this.mascota = mascota;  
         consultas = new ArrayList<>();
         vacunas = new ArrayList<>();
     }
-    public void agregarVacuna(Vacuna vacuna){
-        if(vacuna == null){
-            System.out.println("No se pudo agregar la vacuna.");
-        }else{
-            vacunas.add(vacuna);
-            observacionesGenerales = "Aplicación de vacuna: " + vacuna.getNombreVacuna();
-            System.out.println("Vacuna registrada correctamente.");
+    public void registrar() {
+        if (validarDatos()) {
+            System.out.println("Historial clínico registrado correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
+        }
+    }
+    private boolean validarDatos() {
+        return validarDatos(fechaApertura, observacionesGenerales, mascota);
+    }
+    private boolean validarDatos(Fecha fechaApertura,String observacionesGenerales,Mascota mascota) {
+        if (!validarFecha(fechaApertura)) {
+            return false;
+        }
+        if (!validarObservaciones(observacionesGenerales)) {
+            return false;
+        }
+        if (!validarMascota(mascota)) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarFecha(Fecha fechaApertura) {
+        if (fechaApertura == null) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarObservaciones(String observacionesGenerales) {
+        if (observacionesGenerales == null) {
+            return false;
+        }
+        return true;
+    }
+    private boolean validarMascota(Mascota mascota) {
+        if (mascota == null) {
+            return false;
+        }
+        return true;
+    }
+    public void actualizar(Fecha fechaApertura, String observacionesGenerales, Mascota mascota) {
+        if (validarDatos(fechaApertura, observacionesGenerales, mascota)) {
+            this.fechaApertura = fechaApertura;
+            this.observacionesGenerales = observacionesGenerales;
+            this.mascota = mascota;
+            System.out.println("Historial clínico actualizado correctamente");
+        } else {
+            System.out.println("Debe completar correctamente todos los datos");
         }
     }
     public List<Vacuna> obtenerVacunas(){
@@ -69,24 +109,25 @@ public class HistorialClinico {
     public Fecha getFechaApertura(){ 
         return fechaApertura; 
     }
-    public void setFechaApertura(Fecha fechaApertura){ 
-        this.fechaApertura = fechaApertura;
-        System.out.println("Fecha de apertura actualizada.");
-    }    
-    public String getObservacionesGenerales(){ 
-        return observacionesGenerales; 
+    public void setFechaApertura(Fecha fechaApertura) {
+        if (validarFecha(fechaApertura)) {
+            this.fechaApertura = fechaApertura;
+        }
     }
-    public void setObservacionesGenerales(String observacionesGenerales){ 
-        this.observacionesGenerales = observacionesGenerales; 
-        System.out.println("Observaciones actualizadas.");
+    public String getObservacionesGenerales() {
+        return observacionesGenerales;
+    }
+    public void setObservacionesGenerales(String observacionesGenerales) {
+        if (validarObservaciones(observacionesGenerales)) {
+            this.observacionesGenerales = observacionesGenerales;
+        }
     }
     public Mascota getMascota() {
         return mascota;
     }
     public void setMascota(Mascota mascota) {
-        if (mascota != null) {
+        if (validarMascota(mascota)) {
             this.mascota = mascota;
-            System.out.println("Mascota del historial actualizada.");
         }
     }
 }
