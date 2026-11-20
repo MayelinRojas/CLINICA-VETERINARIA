@@ -5,6 +5,12 @@ public class Consulta {
     private Diagnostico diagnostico;
     private Tratamiento tratamiento;
     private boolean registrado;
+    private String motivo = "";
+    private boolean finalizada = false;
+    private String vacunasTexto = "";
+    private String observaciones = "";
+    private Cita cita;
+    private java.util.List<ServicioRealizado> servicios = new java.util.ArrayList<>();
     public Consulta(Fecha fecha, Veterinario veterinario, Mascota mascota) {
         this.fecha = fecha;
         this.veterinario = veterinario;
@@ -122,5 +128,49 @@ public class Consulta {
     }
     public Tratamiento getTratamiento() {
         return tratamiento;
+    }
+    public String getMotivo() {
+        return motivo;
+    }
+    public void setMotivo(String motivo) {
+        this.motivo = motivo;
+    }
+    public boolean isFinalizada() {
+        return finalizada;
+    }
+    public void setFinalizada(boolean finalizada) {
+        this.finalizada = finalizada;
+    }
+    public String getVacunasTexto() {
+        return vacunasTexto;
+    }
+    public void setVacunasTexto(String vacunasTexto) {
+        this.vacunasTexto = vacunasTexto;
+    }
+    public String getObservaciones() {
+        return observaciones;
+    }
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
+    }
+    public Cita getCita() {
+        return cita;
+    }
+    public void setCita(Cita cita) {
+        this.cita = cita;
+    }
+    public java.util.List<ServicioRealizado> getServicios() {
+        return servicios;
+    }
+    public void setDiagnostico(Diagnostico diagnostico) {
+        this.diagnostico = diagnostico;
+    }
+    public void setTratamiento(Tratamiento tratamiento) {
+        this.tratamiento = tratamiento;
+    }
+    public boolean datosClinicosCompletos() {
+        return diagnostico != null && tratamiento != null
+            && diagnostico.getDescripcion() != null && !diagnostico.getDescripcion().trim().equals("")
+            && tratamiento.getMedicamentos() != null && !tratamiento.getMedicamentos().trim().equals("");
     }
 }
