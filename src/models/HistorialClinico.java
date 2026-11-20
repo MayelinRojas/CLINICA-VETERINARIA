@@ -37,22 +37,14 @@ public class HistorialClinico {
         return true;
     }
     private boolean validarFecha(Fecha fechaApertura) {
-        if (fechaApertura == null) {
-            return false;
-        }
-        return true;
+        return fechaApertura != null && fechaApertura.esValida();
     }
     private boolean validarObservaciones(String observacionesGenerales) {
-        if (observacionesGenerales == null) {
-            return false;
-        }
-        return true;
+        return observacionesGenerales != null && !observacionesGenerales.trim().isEmpty()
+            && observacionesGenerales.trim().length() <= 500;
     }
     private boolean validarMascota(Mascota mascota) {
-        if (mascota == null) {
-            return false;
-        }
-        return true;
+        return mascota != null;
     }
     public void actualizar(Fecha fechaApertura, String observacionesGenerales, Mascota mascota) {
         if (validarDatos(fechaApertura, observacionesGenerales, mascota)) {
@@ -71,13 +63,18 @@ public class HistorialClinico {
         if (consulta == null) {
             System.out.println("No se pudo agregar la consulta.");
         } else {
+            if (consulta.getMascota() != mascota) {
+                System.out.println("La consulta no pertenece a la mascota de este historial.");
+                return;
+            }
             boolean existe = false;
             for (int i = 0; i < consultas.size(); i++) {
                 if (consultas.get(i) == consulta) {
                     existe = true;
+                    break;
                 }
             }
-            if (existe == true) {
+            if (existe) {
                 System.out.println("La consulta ya está registrada.");
             } else {
                 consultas.add(consulta); 
@@ -86,6 +83,10 @@ public class HistorialClinico {
         }
     }
     public void eliminarConsulta(Consulta consulta) {
+        if (consulta == null) {
+            System.out.println("No se encontró la consulta.");
+            return;
+        }
         boolean encontrada = false;
         for (int i = 0; i < consultas.size(); i++) {
             if (consultas.get(i) == consulta) {
