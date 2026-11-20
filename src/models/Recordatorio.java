@@ -1,14 +1,16 @@
 public class Recordatorio {
+    private String tipoRecordatorio;
     private String medioEnvio;
     private String mensaje;
     private Fecha fechaEnvio;
-    private Dueño dueño;
+    private Dueno dueno;
     private Recepcionista recepcionista;
     private Mascota mascota;
-    public Recordatorio(String medioEnvio, Fecha fechaEnvio, Dueño dueño, Recepcionista recepcionista, Mascota mascota) {
+    public Recordatorio(String tipoRecordatorio, String medioEnvio, Fecha fechaEnvio, Dueno dueno, Recepcionista recepcionista, Mascota mascota) {
+        this.tipoRecordatorio = tipoRecordatorio;
         this.medioEnvio = medioEnvio;
         this.fechaEnvio = fechaEnvio;
-        this.dueño = dueño;
+        this.dueno = dueno;
         this.recepcionista = recepcionista;
         this.mascota = mascota;
     }
@@ -20,16 +22,16 @@ public class Recordatorio {
         }
     }
     private boolean validarDatos() {
-        return validarDatos(medioEnvio, fechaEnvio, dueño, recepcionista, mascota);
+        return validarDatos(medioEnvio, fechaEnvio, dueno, recepcionista, mascota);
     }
-    private boolean validarDatos(String medioEnvio, Fecha fechaEnvio, Dueño dueño, Recepcionista recepcionista, Mascota mascota) {
+    private boolean validarDatos(String medioEnvio, Fecha fechaEnvio, Dueno dueno, Recepcionista recepcionista, Mascota mascota) {
         if (!validarMedioEnvio(medioEnvio)) {
             return false;
         }
         if (!validarFechaEnvio(fechaEnvio)) {
             return false;
         }
-        if (!validarDueño(dueño)) {
+        if (!validarDueno(dueno)) {
             return false;
         }
         if (!validarRecepcionista(recepcionista)) {
@@ -52,8 +54,8 @@ public class Recordatorio {
         }
         return true;
     }
-    private boolean validarDueño(Dueño dueño) {
-        if (dueño == null) {
+    private boolean validarDueno(Dueno dueno) {
+        if (dueno == null) {
             return false;
         }
         return true;
@@ -76,11 +78,11 @@ public class Recordatorio {
         }
         return true;
     }
-    public void actualizar(String medioEnvio, Fecha fechaEnvio, Dueño dueño, Recepcionista recepcionista,Mascota mascota) {
-        if (validarDatos(medioEnvio, fechaEnvio, dueño, recepcionista, mascota)) {
+    public void actualizar(String medioEnvio, Fecha fechaEnvio, Dueno dueno, Recepcionista recepcionista,Mascota mascota) {
+        if (validarDatos(medioEnvio, fechaEnvio, dueno, recepcionista, mascota)) {
             this.medioEnvio = medioEnvio;
             this.fechaEnvio = fechaEnvio;
-            this.dueño = dueño;
+            this.dueno = dueno;
             this.recepcionista = recepcionista;
             this.mascota = mascota;
             System.out.println("Recordatorio actualizado correctamente");
@@ -94,7 +96,7 @@ public class Recordatorio {
                 mensaje = generarMensaje();
             }
             System.out.println("RECORDATORIO veterinaria CESAVET ");
-            System.out.println("Dueño: " + dueño.getNombre());
+            System.out.println("Dueño: " + dueno.getNombre());
             System.out.println("Mascota: " + mascota.getNombre());
             System.out.println("Medio: " + medioEnvio);
             System.out.println("Fecha: " + fechaEnvio.mostrarFecha());
@@ -132,12 +134,12 @@ public class Recordatorio {
             this.mensaje = mensaje;
         }
     }
-    public Dueño getDueño() {
-        return dueño;
+    public Dueno getDueno() {
+        return dueno;
     }
-    public void setDueño(Dueño dueño) {
-        if (validarDueño(dueño)) {
-            this.dueño = dueño;
+    public void setDueno(Dueno dueno) {
+        if (validarDueno(dueno)) {
+            this.dueno = dueno;
         }
     }
     public Recepcionista getRecepcionista() {
@@ -156,4 +158,13 @@ public class Recordatorio {
             this.mascota = mascota;
         }
     }
+    public String getTipoRecordatorio() {
+    return tipoRecordatorio;
+}
+
+public void setTipoRecordatorio(String tipoRecordatorio) {
+    if (tipoRecordatorio != null && !tipoRecordatorio.trim().equals("")) {
+        this.tipoRecordatorio = tipoRecordatorio.trim();
+    }
+}
 }
