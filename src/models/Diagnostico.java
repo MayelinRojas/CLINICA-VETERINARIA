@@ -25,21 +25,21 @@ public class Diagnostico {
         return true;
     }
     private boolean validarDescripcion(String descripcion) {
-        if (descripcion == null || descripcion.equals("") || descripcion.length() > 200) {
+        if (descripcion == null || descripcion.trim().isEmpty() || descripcion.trim().length() > 200) {
             return false;
         }
         return true;
     }
     private boolean validarObservaciones(String observaciones) {
-        if (observaciones == null || observaciones.length() > 300) {
+        if (observaciones == null || observaciones.trim().length() > 300) {
             return false;
         }
         return true;
     }
     public void actualizar(String descripcion, String observaciones) {
         if (validarDatos(descripcion, observaciones)) {
-            this.descripcion = descripcion;
-            this.observaciones = observaciones;
+            this.descripcion = descripcion.trim();
+            this.observaciones = observaciones == null ? null : observaciones.trim();
             System.out.println("Diagnóstico actualizado correctamente");
         } else {
             System.out.println("Debe completar correctamente todos los datos");
@@ -53,12 +53,12 @@ public class Diagnostico {
     }
     public void setDescripcion(String descripcion) {
         if (validarDescripcion(descripcion)) {
-            this.descripcion = descripcion;
+            this.descripcion = descripcion.trim();
         }
     }
     public void setObservaciones(String observaciones) {
         if (validarObservaciones(observaciones)) {
-            this.observaciones = observaciones;
+            this.observaciones = observaciones.trim();
         }
     }
 }
