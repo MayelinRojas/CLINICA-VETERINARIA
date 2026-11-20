@@ -12,8 +12,8 @@ public class Cita{
         this.motivo = motivo;
         this.mascota = mascota;
         this.recepcionista = recepcionista;
-        this.estado = EstadoCita.PROGRAMADA;
         this.veterinario = veterinario;
+        this.estado = EstadoCita.PROGRAMADA;
     }
     public void programar() {
         if (validarDatos()) {
@@ -48,22 +48,14 @@ public class Cita{
         return true;
     }
     private boolean validarFecha(Fecha fecha) {
-        if (fecha == null) {
-            return false;
-        }
-        return true;
+        return fecha != null && fecha.esValida();
     }
     private boolean validarHora(String hora) {
-        if (hora == null || hora.equals("")) {
-            return false;
-        }
+        if (hora == null || !hora.matches("(?:[01]\\d|2[0-3]):[0-5]\\d")) return false;
         return true;
     }
     private boolean validarMotivo(String motivo) {
-        if (motivo == null || motivo.equals("") || motivo.length() > 100) {
-            return false;
-        }
-        return true;
+        return motivo != null && !motivo.trim().isEmpty() && motivo.trim().length() <= 100;
     }
     private boolean validarMascota(Mascota mascota) {
         if (mascota == null) {
@@ -78,16 +70,13 @@ public class Cita{
         return true;
     }
     private boolean validarVeterinario(Veterinario veterinario) {
-        if (veterinario == null) {
-        return false;
-        }
-        return true;
+        return veterinario != null && veterinario.isDisponible();
     }
     public void actualizar(Fecha fecha, String hora, String motivo,Mascota mascota, Recepcionista recepcionista, Veterinario veterinario) {
         if (validarDatos(fecha, hora, motivo, mascota, recepcionista, veterinario)) {
             this.fecha = fecha;
-            this.hora = hora;
-            this.motivo = motivo;
+            this.hora = hora.trim();
+            this.motivo = motivo.trim();
             this.mascota = mascota;
             this.recepcionista = recepcionista;
             this.veterinario = veterinario;
@@ -123,7 +112,7 @@ public class Cita{
     }
     public void setHora(String hora) {
         if (validarHora(hora)) {
-            this.hora = hora;
+            this.hora = hora.trim();
         }
     }
     public String getMotivo() {
@@ -131,7 +120,7 @@ public class Cita{
     }
     public void setMotivo(String motivo) {
         if (validarMotivo(motivo)) {
-            this.motivo = motivo;
+            this.motivo = motivo.trim();
         }
     }
     public EstadoCita getEstado() {
@@ -161,4 +150,5 @@ public class Cita{
             this.veterinario = veterinario;
         }
     }
+    
 }
