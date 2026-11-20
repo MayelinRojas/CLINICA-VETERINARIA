@@ -2,14 +2,28 @@ import java.util.List;
 import java.util.ArrayList;
 public class ComprobanteDeAtencion {
     private Consulta consulta;
-    private Dueño dueño;
+    private Dueno dueno;
     private List<ServicioRealizado> servicios;
     private double costoTotal;
-    public ComprobanteDeAtencion(Consulta consulta, Dueño dueño) {
+    private String recepcionista = "";
+    private Fecha fecha = Fecha.hoy();
+    private String diagnosticoResumen = "";
+    private String tratamientoResumen = "";
+    private String observacionesResumen = "";
+    public ComprobanteDeAtencion(Consulta consulta, Dueno dueno) {
         this.consulta = consulta;
-        this.dueño = dueño;
+        this.dueno = dueno;
         this.servicios = new ArrayList<>();
         this.costoTotal = 0;
+        if (consulta != null && consulta.getDiagnostico() != null) this.diagnosticoResumen = consulta.getDiagnostico().getDescripcion();
+        if (consulta != null && consulta.getTratamiento() != null) {
+            Tratamiento t = consulta.getTratamiento();
+            this.tratamientoResumen = t.getMedicamentos();
+            if (t.getDosis() != null && !t.getDosis().trim().isEmpty()) this.tratamientoResumen += " · Dosis: " + t.getDosis();
+            if (t.getDuracion() != null && !t.getDuracion().trim().isEmpty()) this.tratamientoResumen += " · Duración: " + t.getDuracion();
+            if (t.getIndicaciones() != null && !t.getIndicaciones().trim().isEmpty()) this.tratamientoResumen += " · Indicaciones: " + t.getIndicaciones();
+        }
+        if (consulta != null) this.observacionesResumen = consulta.getObservaciones();
     }
     public void generar() {
         if (validarDatos()) {
@@ -19,13 +33,13 @@ public class ComprobanteDeAtencion {
         }
     }
     private boolean validarDatos() {
-        return validarDatos(consulta, dueño);
+        return validarDatos(consulta, dueno);
     }
-    private boolean validarDatos(Consulta consulta, Dueño dueño) {
+    private boolean validarDatos(Consulta consulta, Dueno dueno) {
         if (!validarConsulta(consulta)) {
             return false;
         }
-        if (!validarDueño(dueño)) {
+        if (!validarDueno(dueno)) {
             return false;
         }
         return true;
@@ -36,8 +50,8 @@ public class ComprobanteDeAtencion {
         }
         return true;
     }
-    private boolean validarDueño(Dueño dueño) {
-        if (dueño == null) {
+    private boolean validarDueno(Dueno dueno) {
+        if (dueno == null) {
             return false;
         }
         return true;
@@ -50,6 +64,10 @@ public class ComprobanteDeAtencion {
     }
     public void agregarServicio(ServicioRealizado servicio) {
         if (validarServicio(servicio)) {
+            if (servicios.contains(servicio)) {
+                System.out.println("El servicio ya está agregado al comprobante");
+                return;
+            }
             servicios.add(servicio);
             calcularCostoTotal();
             System.out.println("Servicio agregado al comprobante");
@@ -57,10 +75,19 @@ public class ComprobanteDeAtencion {
             System.out.println("No se pudo agregar el servicio");
         }
     }
+    public void recalcularTotal() {
+        calcularCostoTotal();
+    }
     private void calcularCostoTotal() {
         costoTotal = 0;
         for (int i = 0; i < servicios.size(); i++) {
-            costoTotal = costoTotal + servicios.get(i).getCostoBase();
+            double subtotal = servicios.get(i).getSubtotal();
+            if (!Double.isFinite(subtotal) || subtotal < 0 || !Double.isFinite(costoTotal + subtotal)) {
+                costoTotal = 0;
+                System.out.println("No se pudo calcular el total del comprobante");
+                return;
+            }
+            costoTotal += subtotal;
         }
     }
     public void mostrarComprobante() {
@@ -75,7 +102,7 @@ public class ComprobanteDeAtencion {
                 consulta.getMascota().getNombre());
             System.out.println(
                 "Dueño: " +
-                dueño.getNombre());
+                dueno.getNombre());
             System.out.println(
                 "Veterinario: " +
                 consulta.getVeterinario().getNombre());
@@ -118,12 +145,12 @@ public class ComprobanteDeAtencion {
             this.consulta = consulta;
         }
     }
-    public Dueño getDueño() {
-        return dueño;
+    public Dueno getDueno() {
+        return dueno;
     }
-    public void setDueño(Dueño dueño) {
-        if (validarDueño(dueño)) {
-            this.dueño = dueño;
+    public void setDueno(Dueno dueno) {
+        if (validarDueno(dueno)) {
+            this.dueno = dueno;
         }
     }
     public double getCostoTotal() {
@@ -132,4 +159,23 @@ public class ComprobanteDeAtencion {
     public List<ServicioRealizado> obtenerServicios() {
         return servicios;
     }
+    public String getRecepcionista() {
+        return recepcionista;
+    }
+    public void setRecepcionista(String recepcionista) {
+        this.recepcionista = recepcionista;
+    }
+    public Fecha getFecha() {
+        return fecha;
+    }
+    public String getDiagnosticoResumen() { return diagnosticoResumen == null ? "" : diagnosticoResumen; }
+    public void setDiagnosticoResumen(String valor) { diagnosticoResumen = valor == null ? "" : valor.trim(); }
+    public String getTratamientoResumen() { return tratamientoResumen == null ? "" : tratamientoResumen; }
+    public void setTratamientoResumen(String valor) { tratamientoResumen = valor == null ? "" : valor.trim(); }
+    public String getObservacionesResumen() { return observacionesResumen == null ? "" : observacionesResumen; }
+    public void setObservacionesResumen(String valor) { observacionesResumen = valor == null ? "" : valor.trim(); }
+    public void setFecha(Fecha fecha) {
+        if (fecha != null && fecha.esValida()) this.fecha = fecha;
+    }
 }
+
