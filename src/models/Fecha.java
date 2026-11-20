@@ -2,61 +2,86 @@ public class Fecha {
     private int dia;
     private int mes;
     private int año;
-    public Fecha(int dia, int mes, int año){
+
+    public Fecha(int dia, int mes, int año) {
         if (fechaValida(dia, mes, año)) {
             this.dia = dia;
             this.mes = mes;
             this.año = año;
-        } else {
-            System.out.println("Debe ingresar una fecha válida");
         }
     }
+
     public boolean fechaValida(int dia, int mes, int año) {
-        if (año <= 0) {
+        if (año < 1 || mes < 1 || mes > 12 || dia < 1) return false;
+        try {
+            java.time.LocalDate.of(año, mes, dia);
+            return true;
+        } catch (java.time.DateTimeException e) {
             return false;
         }
-        if (mes < 1 || mes > 12) {
-            return false;
-        }
-        if (dia < 1) {
-            return false;
-        }
-        if (mes == 2) {
-            if (dia > 28) {
-                return false;
-            }
-        } 
-        else if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
-            if (dia > 30) {
-                return false;
-            }
-        } 
-        else {
-            if (dia > 31) {
-                return false;
-            }
-        }
-        return true;
     }
+
+    public boolean esValida() {
+        return fechaValida(dia, mes, año);
+    }
+
     public boolean otraFecha(Fecha otraFecha) {
-        boolean esProxima = false;
-        int fechaActual = this.dia + this.mes * 30 + this.año * 365;
-        int fechaProxima = otraFecha.getDia() + otraFecha.getMes() * 30 + otraFecha.getAño() * 365;
-        if ((fechaProxima - fechaActual) > 0) {
-            esProxima = true;
-        }
-        return esProxima;
+        if (otraFecha == null || !esValida() || !otraFecha.esValida()) return false;
+        return java.time.LocalDate.of(otraFecha.año, otraFecha.mes, otraFecha.dia)
+            .isAfter(java.time.LocalDate.of(año, mes, dia));
     }
+
+    public boolean esAnteriorA(Fecha otraFecha) {
+        if (otraFecha == null || !esValida() || !otraFecha.esValida()) return false;
+        return java.time.LocalDate.of(año, mes, dia)
+            .isBefore(java.time.LocalDate.of(otraFecha.año, otraFecha.mes, otraFecha.dia));
+    }
+
+    public boolean esIgualA(Fecha otraFecha) {
+        return otraFecha != null && esValida() && otraFecha.esValida()
+            && dia == otraFecha.dia && mes == otraFecha.mes && año == otraFecha.año;
+    }
+
     public String mostrarFecha() {
-        return dia + "/" + mes + "/" + año;
+        return aTexto();
     }
-    public int getDia() {
-        return dia;
+
+    public int getDia() { return dia; }
+    public int getMes() { return mes; }
+    public int getAño() { return año; }
+
+    public static Fecha hoy() {
+        java.time.LocalDate h = java.time.LocalDate.now();
+        return new Fecha(h.getDayOfMonth(), h.getMonthValue(), h.getYear());
     }
-    public int getMes() {
-        return mes;
+
+    public static Fecha desdeTexto(String texto) {
+        if (texto == null || texto.trim().isEmpty()) return null;
+        try {
+            String valor = texto.trim();
+            int dia, mes, año;
+            if (valor.matches("\\d{4}-\\d{1,2}-\\d{1,2}")) {
+                String[] partes = valor.split("-");
+                año = Integer.parseInt(partes[0]);
+                mes = Integer.parseInt(partes[1]);
+                dia = Integer.parseInt(partes[2]);
+            } else if (valor.matches("\\d{1,2}/\\d{1,2}/\\d{4}")) {
+                String[] partes = valor.split("/");
+                dia = Integer.parseInt(partes[0]);
+                mes = Integer.parseInt(partes[1]);
+                año = Integer.parseInt(partes[2]);
+            } else {
+                return null;
+            }
+            return new Fecha(dia, mes, año).fechaValida(dia, mes, año)
+                ? new Fecha(dia, mes, año) : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
-    public int getAño() {
-        return año;
+
+    public String aTexto() {
+        return esValida() ? dia + "/" + mes + "/" + año : "";
     }
 }
+
