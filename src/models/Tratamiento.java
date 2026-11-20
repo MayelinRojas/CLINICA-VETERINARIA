@@ -35,35 +35,35 @@ public class Tratamiento {
         return true;
     }
     private boolean validarMedicamentos(String medicamentos) {
-        if (medicamentos == null || medicamentos.equals("") || medicamentos.length() > 100) {
+        if (medicamentos == null || medicamentos.trim().isEmpty() || medicamentos.trim().length() > 100) {
             return false;
         }
         return true;
     }
     private boolean validarDosis(String dosis) {
-        if (dosis == null || dosis.equals("") || dosis.length() > 50) {
+        if (dosis == null || dosis.trim().isEmpty() || dosis.trim().length() > 50) {
             return false;
         }
         return true;
     }
     private boolean validarDuracion(String duracion) {
-        if (duracion == null || duracion.equals("") || duracion.length() > 50) {
+        if (duracion == null || duracion.trim().isEmpty() || duracion.trim().length() > 50) {
             return false;
         }
         return true;
     }
     private boolean validarIndicaciones(String indicaciones) {
-        if (indicaciones == null || indicaciones.length() > 300) {
+        if (indicaciones == null || indicaciones.trim().isEmpty() || indicaciones.trim().length() > 300) {
             return false;
         }
         return true;
     }
     public void actualizar(String medicamentos, String dosis, String duracion, String indicaciones) {
         if (validarDatos(medicamentos, dosis, duracion, indicaciones)) {
-            this.medicamentos = medicamentos;
-            this.dosis = dosis;
-            this.duracion = duracion;
-            this.indicaciones = indicaciones;
+            this.medicamentos = medicamentos.trim();
+            this.dosis = dosis.trim();
+            this.duracion = duracion.trim();
+            this.indicaciones = indicaciones.trim();
             System.out.println("Tratamiento actualizado correctamente");
         } else {
             System.out.println("Debe completar correctamente todos los datos");
@@ -83,22 +83,22 @@ public class Tratamiento {
     }
     public void setMedicamentos(String medicamentos) {
         if (validarMedicamentos(medicamentos)) {
-            this.medicamentos = medicamentos;
+            this.medicamentos = medicamentos.trim();
         }
     }
     public void setDosis(String dosis) {
         if (validarDosis(dosis)) {
-            this.dosis = dosis;
+            this.dosis = dosis.trim();
         }
     }
     public void setDuracion(String duracion) {
         if (validarDuracion(duracion)) {
-            this.duracion = duracion;
+            this.duracion = duracion.trim();
         }
     }
     public void setIndicaciones(String indicaciones) {
         if (validarIndicaciones(indicaciones)) {
-            this.indicaciones = indicaciones;
+            this.indicaciones = indicaciones.trim();
         }
     }
 }
